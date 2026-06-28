@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Owner Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="result-box">
+
+    <!-- TITLE -->
+
+    {% if lang == 'kn' %}
+        <h2>👤 ಮಾಲೀಕರ ವಿವರಗಳು</h2>
+    {% else %}
+        <h2>👤 Owner Details</h2>
+    {% endif %}
+
+    <table>
+
+        <tr>
+
+            {% if lang == 'kn' %}
+                <th>ಕ್ಷೇತ್ರ</th>
+                <th>ವಿವರಗಳು</th>
+            {% else %}
+                <th>Field</th>
+                <th>Details</th>
+            {% endif %}
+
+        </tr>
+
+        <tr>
+
+            {% if lang == 'kn' %}
+                <td>ಹೆಸರು</td>
+            {% else %}
+                <td>Name</td>
+            {% endif %}
+
+            <td>{{ owner[0] }}</td>
+
+        </tr>
+
+        <tr>
+
+            {% if lang == 'kn' %}
+                <td>ದೂರವಾಣಿ</td>
+            {% else %}
+                <td>Phone</td>
+            {% endif %}
+
+            <td>{{ owner[1] }}</td>
+
+        </tr>
+
+        <tr>
+
+            {% if lang == 'kn' %}
+                <td>ಇಮೇಲ್</td>
+            {% else %}
+                <td>Email</td>
+            {% endif %}
+
+            <td>{{ owner[2] }}</td>
+
+        </tr>
+
+        <tr>
+
+            {% if lang == 'kn' %}
+                <td>ವಿಳಾಸ</td>
+            {% else %}
+                <td>Address</td>
+            {% endif %}
+
+            <td>{{ owner[3] }}</td>
+
+        </tr>
+
+    </table>
+
+    <br>
+
+    <a href="/search_result?plate={{ plate }}"
+       class="back-link">
+
+        {% if lang == 'kn' %}
+            ⬅ ಹಿಂದಕ್ಕೆ
+        {% else %}
+            ⬅ Back
+        {% endif %}
+
+    </a>
+
+</div>
+
+</body>
+</html>

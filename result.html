@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ANPR System</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<main class="single-container">
+
+    <section class="result-box">
+
+        <!-- VEHICLE NUMBER LABEL -->
+
+        {% if lang == 'kn' %}
+
+            <p class="label">
+                ವಾಹನ ಸಂಖ್ಯೆ
+            </p>
+
+        {% else %}
+
+            <p class="label">
+                Vehicle Number
+            </p>
+
+        {% endif %}
+
+
+        <!-- DETECTED PLATE -->
+
+        <div class="plate-box">
+            {{ plate }}
+        </div>
+
+
+        <!-- DETAILS BUTTONS -->
+
+        {% if plate_found %}
+
+        <div class="button-group">
+
+            <!-- VEHICLE DETAILS -->
+
+            <a href="/vehicle/{{ plate }}">
+
+                <button class="main-btn">
+
+                    {% if lang == 'kn' %}
+                        🚘 ವಾಹನದ ವಿವರಗಳು
+                    {% else %}
+                        🚘 Vehicle Details
+                    {% endif %}
+
+                </button>
+
+            </a>
+
+
+            <!-- OWNER DETAILS -->
+
+            <a href="/owner/{{ plate }}">
+
+                <button class="main-btn">
+
+                    {% if lang == 'kn' %}
+                        👤 ಮಾಲೀಕರ ವಿವರಗಳು
+                    {% else %}
+                        👤 Owner Details
+                    {% endif %}
+
+                </button>
+
+            </a>
+
+        </div>
+
+        {% else %}
+
+            <p style="color:#ff4d4d; margin-top:15px;">
+
+                {% if lang == 'kn' %}
+                    ❌ ಯಾವುದೇ ವಿವರಗಳು ಲಭ್ಯವಿಲ್ಲ
+                {% else %}
+                    ❌ No details available
+                {% endif %}
+
+            </p>
+
+        {% endif %}
+
+
+        <!-- BACK BUTTON -->
+
+        <br>
+
+        <a href="/" class="back-link">
+
+            {% if lang == 'kn' %}
+                ⬅ ಹಿಂದಕ್ಕೆ
+            {% else %}
+                ⬅ Back
+            {% endif %}
+
+        </a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

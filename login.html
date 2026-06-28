@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Login</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- TITLE -->
+
+    <h1>🔐 Login</h1>
+
+
+    <!-- LOGIN FORM -->
+
+    <form method="POST">
+
+
+        <!-- EMAIL -->
+
+        <div class="input-group" style="width:100%;">
+
+            <label
+                style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                    text-align:left;
+                ">
+
+                Email
+
+            </label>
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter Email"
+                   required
+
+                   style="
+                       width:100%;
+                       padding:14px;
+                       border-radius:10px;
+                       font-size:16px;
+                       box-sizing:border-box;
+                   ">
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="input-group" style="width:100%;">
+
+            <label
+                style="
+                    display:block;
+                    margin-bottom:8px;
+                    font-weight:bold;
+                    text-align:left;
+                ">
+
+                Password
+
+            </label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required
+
+                   style="
+                       width:100%;
+                       padding:14px;
+                       border-radius:10px;
+                       font-size:16px;
+                       box-sizing:border-box;
+                   ">
+
+        </div>
+
+
+        <!-- SHOW PASSWORD -->
+
+        <div style="
+                margin-bottom:20px;
+                text-align:left;
+             ">
+
+            <input type="checkbox"
+                   onclick="togglePassword()">
+
+            Show Password
+
+        </div>
+
+
+        <!-- LOGIN BUTTON -->
+
+        <button type="submit">
+
+            Login
+
+        </button>
+
+    </form>
+
+
+    <!-- ERROR MESSAGE -->
+
+    {% if error %}
+
+        <p style="
+                color:red;
+                margin-top:15px;
+           ">
+
+            {{ error }}
+
+        </p>
+
+    {% endif %}
+
+
+    <br>
+
+
+    <!-- SIGNUP -->
+
+    <p>
+        Don't have an account?
+    </p>
+
+    <a href="/signup">
+
+        <button>
+
+            Sign Up
+
+        </button>
+
+    </a>
+
+</div>
+
+
+<!-- PASSWORD TOGGLE SCRIPT -->
+
+<script>
+
+function togglePassword() {
+
+    let passwordField =
+        document.getElementById("password");
+
+    if (passwordField.type === "password") {
+
+        passwordField.type = "text";
+
+    } else {
+
+        passwordField.type = "password";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

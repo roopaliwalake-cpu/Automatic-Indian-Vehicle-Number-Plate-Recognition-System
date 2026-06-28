@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Signup</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 Sign Up</h1>
+
+    <form method="POST">
+
+
+        <!-- NAME -->
+
+        <div class="input-group" style="width:100%;">
+
+            <input type="text"
+                   name="name"
+                   placeholder="Enter Name"
+                   required
+
+                   style="
+                       width:100%;
+                       padding:14px;
+                       border-radius:10px;
+                       font-size:16px;
+                       box-sizing:border-box;
+                   ">
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="input-group" style="width:100%;">
+
+            <input type="email"
+                   name="email"
+                   placeholder="Enter Email"
+                   required
+
+                   style="
+                       width:100%;
+                       padding:14px;
+                       border-radius:10px;
+                       font-size:16px;
+                       box-sizing:border-box;
+                   ">
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="input-group" style="width:100%;">
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter Password"
+                   required
+
+                   style="
+                       width:100%;
+                       padding:14px;
+                       border-radius:10px;
+                       font-size:16px;
+                       box-sizing:border-box;
+                   ">
+
+        </div>
+
+
+        <!-- SHOW PASSWORD -->
+
+        <div style="
+                margin-bottom:20px;
+                text-align:left;
+             ">
+
+            <input type="checkbox"
+                   onclick="togglePassword()">
+
+            Show Password
+
+        </div>
+
+
+        <!-- SIGNUP BUTTON -->
+
+        <button type="submit">
+            Sign Up
+        </button>
+
+    </form>
+
+
+    <br>
+
+
+    <!-- LOGIN -->
+
+    <p>
+        Already have an account?
+    </p>
+
+    <a href="/login">
+
+        <button>
+            Login
+        </button>
+
+    </a>
+
+</div>
+
+
+<!-- PASSWORD TOGGLE -->
+
+<script>
+
+function togglePassword() {
+
+    let passwordField =
+        document.getElementById("password");
+
+    if (passwordField.type === "password") {
+
+        passwordField.type = "text";
+
+    } else {
+
+        passwordField.type = "password";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

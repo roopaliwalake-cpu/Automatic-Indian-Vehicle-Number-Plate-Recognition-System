@@ -1,0 +1,177 @@
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ---------- BODY ---------- */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #350f04c3, #220803, #291304);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(39, 11, 81);
+    padding: 24px 0;
+}
+
+/* ---------- MAIN CARD ---------- */
+.container, .result-box {
+    width: 420px;
+    padding: 35px;
+    border-radius: 18px;
+    background: rgb(39, 179, 35);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 0 30px rgb(19, 48, 48);
+    text-align: center;
+}
+
+/* ---------- TITLE ---------- */
+.container h1, .result-box h2 {
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* ---------- INPUT GROUP ---------- */
+.input-group {
+    margin-bottom: 15px;
+}
+
+/* ---------- INPUTS ---------- */
+input[type="file"],
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.status-text {
+    min-height: 20px;
+    color: hsl(0, 24%, 48%);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+.image-preview-wrap {
+    width: 100%;
+    max-height: 320px;
+    margin: 8px 0 12px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(242, 242, 242, 0.004);
+    border: 1px solid rgba(192, 66, 66, 0.18);
+}
+
+.image-preview-wrap[hidden] {
+    display: none;
+}
+
+.image-preview {
+    display: block;
+    width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    background: #8c5454d7;
+}
+
+/* ---------- MAIN BUTTON (ALL BLUE BUTTONS) ---------- */
+button, .main-btn {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #7b5a5a;
+    color: rgb(4, 12, 29);
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Hover Effect */
+button:hover, .main-btn:hover {
+    background: #7b2424;
+    transform: translateY(-2px);
+}
+
+/* ---------- HISTORY BUTTON ---------- */
+.history-btn {
+    background: #28a745;
+}
+
+.history-btn:hover {
+    background: #1e7e34;
+}
+
+/* ---------- DIVIDER ---------- */
+.divider {
+    margin: 20px 0;
+    height: 1px;
+    background: rgb(140, 114, 219);
+}
+
+/* ---------- PLATE DISPLAY ---------- */
+.plate-box {
+    margin: 25px 0;
+    padding: 15px;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-radius: 10px;
+    background: rgba(152, 147, 147, 0.267);
+    color: rgb(19, 13, 13);
+}
+
+/* ---------- BUTTON GROUP ---------- */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+/* ---------- BACK LINK ---------- */
+.back-link {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #0c8db4;
+    font-weight: bold;
+}
+
+/* ---------- TABLE ---------- */
+table {
+    width: 90%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+th {
+    background: #0c0a0af3;
+    padding: 10px;
+    color: rgba(208, 64, 64, 0.525);
+}
+
+td {
+    padding: 10px;
+    background: rgba(138, 134, 180, 0.719);
+}
+
+tr:hover {
+    background: rgba(31, 134, 27, 0.886);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 500px) {
+    .container, .result-box {
+        width: 90%;
+        padding: 20px;
+    }
+}

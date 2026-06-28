@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+     <h1 style="color:#05112f;">Number Plate Detection</h1>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LANGUAGE -->
+
+    <div style="text-align:right; margin-bottom:15px;">
+
+        <a href="/set_language/en">
+            <button style="width:auto; padding:8px 15px;">
+                English
+            </button>
+        </a>
+
+        <a href="/set_language/kn">
+            <button style="width:auto; padding:8px 15px;">
+                ಕನ್ನಡ
+            </button>
+        </a>
+
+    </div>
+
+
+    <!-- TITLE -->
+
+    {% if lang == 'kn' %}
+        <h1>🚗 ವಾಹನ ಸಂಖ್ಯೆ ಗುರುತಿಸುವಿಕೆ</h1>
+    {% else %}
+        <h1>🚗 Number Plate Detection</h1>
+    {% endif %}
+
+
+    <!-- IMAGE UPLOAD -->
+
+    <div class="input-group">
+
+        <input type="file"
+               id="imageInput"
+               accept="image/*"
+               onchange="previewSelectedImage()">
+
+        <div id="imagePreviewWrap"
+             class="image-preview-wrap"
+             hidden>
+
+            <img id="imagePreview"
+                 class="image-preview"
+                 alt="Uploaded vehicle image">
+
+        </div>
+
+        <button onclick="uploadImage()">
+
+            {% if lang == 'kn' %}
+                🔍 ಸಂಖ್ಯೆಯನ್ನು ಗುರುತಿಸಿ
+            {% else %}
+                🔍 Detect Plate
+            {% endif %}
+
+        </button>
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <p id="uploadStatus"
+       class="status-text"
+       style="text-align:center;">
+    </p>
+
+
+    <div class="divider"></div>
+
+
+    <!-- MANUAL SEARCH -->
+
+    <form action="/search" method="POST">
+
+        <div class="input-group">
+
+            <input type="text"
+                   name="plate"
+
+                   {% if lang == 'kn' %}
+                       placeholder="ವಾಹನ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ"
+                   {% else %}
+                       placeholder="Enter Vehicle Number"
+                   {% endif %}
+
+                   required>
+
+            <button type="submit">
+
+                {% if lang == 'kn' %}
+                    🔎 ಕೈಯಾರೆ ಹುಡುಕಿ
+                {% else %}
+                    🔎 Manual Search
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+
+    <div class="divider"></div>
+
+
+    <!-- HISTORY -->
+
+    <a href="/history">
+
+        <button class="history-btn">
+
+            {% if lang == 'kn' %}
+                📜 ಇತಿಹಾಸ
+            {% else %}
+                📜 View History
+            {% endif %}
+
+        </button>
+
+    </a>
+
+
+    <div class="divider"></div>
+
+
+    <!-- LOGOUT -->
+
+    <a href="/logout">
+
+        <button style="background:red;">
+
+            {% if lang == 'kn' %}
+                🚪 ಲಾಗ್ ಔಟ್
+            {% else %}
+                🚪 Logout
+            {% endif %}
+
+        </button>
+
+    </a>
+
+</div>
+
+
+<!-- SCRIPT -->
+
+<script>
+
+function previewSelectedImage() {
+
+    let fileInput = document.getElementById("imageInput");
+
+    let previewWrap = document.getElementById("imagePreviewWrap");
+
+    let previewImage = document.getElementById("imagePreview");
+
+    let file = fileInput.files[0];
+
+    if (!file) {
+
+        previewImage.removeAttribute("src");
+
+        previewWrap.hidden = true;
+
+        return;
+    }
+
+    previewImage.src = URL.createObjectURL(file);
+
+    previewImage.onload = function () {
+        URL.revokeObjectURL(previewImage.src);
+    };
+
+    previewWrap.hidden = false;
+}
+
+function uploadImage() {
+
+    let fileInput = document.getElementById("imageInput");
+
+    let statusText = document.getElementById("uploadStatus");
+
+    let file = fileInput.files[0];
+
+    if (!file) {
+
+        {% if lang == 'kn' %}
+            alert("ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ");
+        {% else %}
+            alert("Please select an image");
+        {% endif %}
+
+        return;
+    }
+
+    previewSelectedImage();
+
+    statusText.textContent = "Reading Indian number plate...";
+
+    let formData = new FormData();
+
+    formData.append("image", file);
+
+    fetch("/api/recognize", {
+
+        method: "POST",
+
+        body: formData
+
+    })
+
+    .then(response => response.text().then(text => {
+
+        let data = {};
+
+        try {
+            data = text ? JSON.parse(text) : {};
+        } catch (error) {
+            data = {
+                ok: false,
+                message: text || "Server returned an invalid response"
+            };
+        }
+
+        if (!response.ok) {
+            throw new Error(data.message || "Recognition request failed");
+        }
+
+        return data;
+    }))
+
+    .then(data => {
+
+        statusText.textContent = "";
+
+        if (data.ok && data.plate) {
+
+            window.location.href =
+                "/search_result?plate=" +
+                encodeURIComponent(data.plate);
+
+        } else {
+
+            {% if lang == 'kn' %}
+                alert("❌ ಸಂಖ್ಯೆ ಪತ್ತೆಯಾಗಲಿಲ್ಲ");
+            {% else %}
+                alert(data.message || "❌ Indian plate not detected");
+            {% endif %}
+
+        }
+
+    })
+
+    .catch(error => {
+
+        statusText.textContent = "";
+
+        {% if lang == 'kn' %}
+            alert("⚠️ ದೋಷ ಸಂಭವಿಸಿದೆ");
+        {% else %}
+            alert(error.message || "Error occurred while reading the plate");
+        {% endif %}
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

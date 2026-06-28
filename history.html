@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Detection History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div style="width:70%; margin:auto;">
+
+    {% if lang == 'kn' %}
+        <h2 style="text-align:center;">📜 ಪತ್ತೆ ಇತಿಹಾಸ</h2>
+    {% else %}
+        <h2 style="text-align:center;">📜 Detection History</h2>
+    {% endif %}
+
+    <table border="1" width="100%" cellpadding="10"
+           style="border-collapse:collapse; text-align:center;">
+
+        <tr style="background:#007bff; color:white;">
+
+            {% if lang == 'kn' %}
+                <th>ವಾಹನ ಸಂಖ್ಯೆ</th>
+                <th>ಪತ್ತೆಯಾದ ಸಮಯ</th>
+            {% else %}
+                <th>Vehicle Number</th>
+                <th>Detected Time</th>
+            {% endif %}
+
+        </tr>
+
+        {% for row in records %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[2] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<br>
+
+<div style="text-align:center;">
+
+    <a href="/" class="back-link">
+
+        {% if lang == 'kn' %}
+            ⬅ ಹಿಂದಕ್ಕೆ
+        {% else %}
+            ⬅ Back
+        {% endif %}
+
+    </a>
+
+</div>
+
+</body>
+</html>
